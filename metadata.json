@@ -1,0 +1,6 @@
+{
+  "name": "AegisTUN — Windows Global VPN & WFP Kill Switch MVP",
+  "description": "Windows desktop global TUN VPN client architecture with Wintun, sing-box core, persistent WFP Kill Switch, zero-leak DNS/IPv6 protection, and real-time throughput telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

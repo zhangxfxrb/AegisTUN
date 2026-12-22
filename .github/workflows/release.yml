@@ -1,0 +1,140 @@
+name: Build & Release AegisTUN (Windows)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional version tag (e.g. v1.0.28). Leave blank to build artifacts only."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows amd64 Binaries
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: src/vpn-mvp
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/vpn-mvp/go.mod
+          cache-dependency-path: src/vpn-mvp/go.sum
+
+      - name: Install go-winres
+        run: |
+          go install github.com/tc-hib/go-winres@latest
+          $goBin = Join-Path (go env GOPATH) "bin"
+          Add-Content -Path $env:GITHUB_PATH -Value $goBin
+
+      - name: Download & verify official signed Wintun 0.14.1 driver
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $zipPath = "dist/wintun-0.14.1.zip"
+          Invoke-WebRequest -Uri "https://www.wintun.net/builds/wintun-0.14.1.zip" -OutFile $zipPath
+          Expand-Archive -Path $zipPath -DestinationPath "dist/wintun_tmp" -Force
+          Copy-Item "dist/wintun_tmp/wintun/bin/amd64/wintun.dll" "dist/wintun.dll" -Force
+          Remove-Item -Recurse -Force $zipPath, "dist/wintun_tmp"
+
+          $expectedHash = "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce"
+          $actualHash = (Get-FileHash "dist/wintun.dll" -Algorithm SHA256).Hash.ToLower()
+          if ($actualHash -ne $expectedHash) {
+            throw "Wintun SHA-256 mismatch! expected=$expectedHash actual=$actualHash"
+          }
+          Write-Host "Verified official wintun.dll SHA-256: $actualHash"
+
+      - name: Build AegisTUN.exe
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          go-winres make --in winres/winres.json --out cmd/aegis-vpn/rsrc --arch amd64
+          go build -trimpath `
+            -tags "with_gvisor,with_quic,with_utls,with_wireguard,with_grpc,with_ech" `
+            -ldflags "-H windowsgui" `
+            -o dist/AegisTUN.exe `
+            ./cmd/aegis-vpn
+          Remove-Item -Force -ErrorAction SilentlyContinue cmd/aegis-vpn/rsrc_windows_amd64.syso
+
+      - name: Package AegisTUN-Portable.zip & installer payload
+        run: |
+          $portableDir = "dist/portable/AegisTUN"
+          New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
+          Copy-Item "dist/AegisTUN.exe" "$portableDir/AegisTUN.exe" -Force
+          Copy-Item "dist/wintun.dll" "$portableDir/wintun.dll" -Force
+          @"
+          AegisTUN Global VPN (Portable Edition)
+          ======================================
+          1. Keep AegisTUN.exe and wintun.dll in the same folder.
+          2. Right-click AegisTUN.exe and select "Run as administrator" (or double-click and accept UAC).
+          3. Source code & releases: https://github.com/zhangxfxrb/AegisTUN
+          "@ | Set-Content -Path "$portableDir/README.txt" -Encoding UTF8
+
+          Compress-Archive -Path $portableDir -DestinationPath "dist/AegisTUN-Portable.zip" -Force
+
+          # Flat payload.zip embedded by pure Win32 installer (cmd/aegis-setup)
+          Remove-Item -Force -ErrorAction SilentlyContinue "cmd/aegis-setup/payload.zip"
+          Compress-Archive -Path "dist/AegisTUN.exe", "dist/wintun.dll" -DestinationPath "cmd/aegis-setup/payload.zip" -Force
+
+      - name: Build AegisTUN-Setup.exe (pure Win32 installer)
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: |
+          go-winres make --in winres/winres-setup.json --out cmd/aegis-setup/rsrc --arch amd64
+          go build -trimpath `
+            -tags "setup_embed" `
+            -ldflags "-H windowsgui" `
+            -o dist/AegisTUN-Setup.exe `
+            ./cmd/aegis-setup
+          Remove-Item -Force -ErrorAction SilentlyContinue cmd/aegis-setup/rsrc_windows_amd64.syso
+          Remove-Item -Force -ErrorAction SilentlyContinue cmd/aegis-setup/payload.zip
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          $files = @("AegisTUN.exe", "AegisTUN-Setup.exe", "AegisTUN-Portable.zip")
+          $lines = foreach ($f in $files) {
+            $h = (Get-FileHash "dist/$f" -Algorithm SHA256).Hash.ToLower()
+            "$h  $f"
+          }
+          $lines | Set-Content -Path "dist/SHA256SUMS.txt" -Encoding ASCII
+          Get-Content "dist/SHA256SUMS.txt"
+
+      - name: Upload build artifacts (for CI inspection & SignPath signing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegistun-windows-amd64
+          path: |
+            src/vpn-mvp/dist/AegisTUN.exe
+            src/vpn-mvp/dist/AegisTUN-Setup.exe
+            src/vpn-mvp/dist/AegisTUN-Portable.zip
+            src/vpn-mvp/dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release create $tag `
+            dist/AegisTUN-Setup.exe `
+            dist/AegisTUN-Portable.zip `
+            dist/SHA256SUMS.txt `
+            --title "AegisTUN $tag" `
+            --generate-notes `
+            --latest

@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+*.syso
+payload.zip
+*.jks
+*.keystore
+*.idsig
+public/assets/aistudio/
+public/downloads/*.exe
+public/downloads/*.zip
+
+# AI Studio generated private workspace data
+.aistudio/

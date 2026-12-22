@@ -1,0 +1,3015 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisTUN Global VPN</title>
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <style>
+    /* =====================================================================
+       AegisTUN Flagship Desktop UI — 3 Curated Themes
+       1. aurora (Default): Deep Obsidian + Reactive Emerald/Cyan Aurora Glass
+       2. cyber: Deep Midnight + Electric Violet/Cyan Prism Rim
+       3. crystal: Pearlescent Frosted Glass Light
+       ===================================================================== */
+    :root,
+    html[data-theme="aurora"] {
+      --bg-base: #060a14;
+      --bg-grad-1: rgba(16, 185, 129, 0.22);
+      --bg-grad-2: rgba(14, 165, 233, 0.18);
+      --bg-grad-3: rgba(99, 102, 241, 0.14);
+      --grid-line: rgba(148, 163, 184, 0.055);
+      --glass: rgba(14, 21, 38, 0.72);
+      --glass-strong: rgba(18, 28, 50, 0.88);
+      --glass-hover: rgba(30, 44, 76, 0.78);
+      --glass-inset: rgba(8, 13, 25, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(148, 163, 184, 0.28);
+      --border-soft: rgba(148, 163, 184, 0.09);
+      --ink: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --muted: #8b9bb4;
+      --muted-2: #64748b;
+      --accent: #10b981;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(16, 185, 129, 0.38);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.42);
+      --up-color: #38bdf8;
+      --rx-stroke: #10b981;
+      --tx-stroke: #38bdf8;
+      --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --btn-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --btn-grad-hover: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
+      --btn-dark-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --mono: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Consolas", monospace;
+    }
+
+    html[data-theme="cyber"] {
+      --bg-base: #070516;
+      --bg-grad-1: rgba(139, 92, 246, 0.28);
+      --bg-grad-2: rgba(6, 182, 212, 0.22);
+      --bg-grad-3: rgba(236, 72, 153, 0.18);
+      --grid-line: rgba(167, 139, 250, 0.075);
+      --glass: rgba(18, 14, 42, 0.74);
+      --glass-strong: rgba(25, 19, 58, 0.9);
+      --glass-hover: rgba(42, 30, 88, 0.8);
+      --glass-inset: rgba(10, 8, 26, 0.72);
+      --border: rgba(167, 139, 250, 0.22);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --border-soft: rgba(167, 139, 250, 0.11);
+      --ink: #f8fafc;
+      --ink-2: #ddd6fe;
+      --muted: #a5b4fc;
+      --muted-2: #6d73a8;
+      --accent: #22d3ee;
+      --accent-2: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.45);
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --accent-border: rgba(34, 211, 238, 0.46);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.42);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --danger-border: rgba(251, 113, 133, 0.45);
+      --up-color: #c084fc;
+      --rx-stroke: #22d3ee;
+      --tx-stroke: #c084fc;
+      --shadow-card: 0 16px 46px rgba(3, 0, 20, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --btn-grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 55%, #ec4899 100%);
+      --btn-grad-hover: linear-gradient(135deg, #22d3ee 0%, #a855f7 55%, #f472b6 100%);
+      --btn-dark-bg: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+    }
+
+    html[data-theme="crystal"] {
+      --bg-base: #eef4fb;
+      --bg-grad-1: rgba(16, 185, 129, 0.18);
+      --bg-grad-2: rgba(56, 189, 248, 0.22);
+      --bg-grad-3: rgba(99, 102, 241, 0.12);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.94);
+      --glass-hover: rgba(241, 245, 249, 0.92);
+      --glass-inset: rgba(241, 245, 249, 0.76);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-bright: rgba(15, 23, 42, 0.2);
+      --border-soft: rgba(15, 23, 42, 0.06);
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #5b6b82;
+      --muted-2: #94a3b8;
+      --accent: #059669;
+      --accent-2: #0284c7;
+      --accent-glow: rgba(5, 150, 105, 0.28);
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-border: rgba(5, 150, 105, 0.38);
+      --warn: #d97706;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(217, 119, 6, 0.35);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.09);
+      --danger-border: rgba(225, 29, 72, 0.32);
+      --up-color: #0284c7;
+      --rx-stroke: #059669;
+      --tx-stroke: #0284c7;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --btn-grad: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      --btn-grad-hover: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      --btn-dark-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    /* State-reactive ambient shift */
+    body[data-state="connected"] {
+      --reactor-a: var(--accent);
+      --reactor-b: var(--accent-2);
+      --reactor-glow: var(--accent-glow);
+    }
+    body[data-state="connecting"] {
+      --reactor-a: #f59e0b;
+      --reactor-b: #fbbf24;
+      --reactor-glow: rgba(245, 158, 11, 0.42);
+    }
+    body[data-state="reconnecting"],
+    body[data-state="kill_locked"] {
+      --reactor-a: #f43f5e;
+      --reactor-b: #f97316;
+      --reactor-glow: rgba(244, 63, 94, 0.48);
+    }
+    body[data-state="disconnected"] {
+      --reactor-a: #38bdf8;
+      --reactor-b: #6366f1;
+      --reactor-glow: rgba(56, 189, 248, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Microsoft YaHei UI", -apple-system, sans-serif;
+      background: var(--bg-base);
+      color: var(--ink);
+      line-height: 1.48;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      padding: 14px 16px 18px;
+    }
+
+    /* Animated Ambient Aurora + Perspective Grid Backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(620px circle at 12% 10%, var(--bg-grad-1), transparent 62%),
+        radial-gradient(560px circle at 88% 18%, var(--bg-grad-2), transparent 60%),
+        radial-gradient(580px circle at 52% 96%, var(--bg-grad-3), transparent 62%);
+    }
+    .ambient-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    }
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.45;
+      will-change: transform;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -90px;
+      left: -60px;
+      background: var(--reactor-a);
+      transition: background 0.6s ease;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      right: -70px;
+      bottom: -80px;
+      background: var(--reactor-b);
+      animation-delay: -6s;
+      transition: background 0.6s ease;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(28px, 18px, 0) scale(1.1); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.07); opacity: 0.92; }
+    }
+    @keyframes shimmerLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .orbit-cw, .orbit-ccw, .reactor-halo { animation: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==================== Top Command Bar ==================== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-icon-frame {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      padding: 2px;
+      background: var(--btn-grad);
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px var(--reactor-glow);
+    }
+    .brand-icon {
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      display: block;
+      object-fit: cover;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: nowrap;
+    }
+    .brand-ver {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* 3-Theme Segmented Switch */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border);
+    }
+    .theme-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { color: var(--ink); }
+    .theme-btn.active {
+      background: var(--glass-strong);
+      color: var(--ink);
+      border-color: var(--border-bright);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .log-btn,
+    .android-ks-btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--glass-inset);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .log-btn:hover,
+    .android-ks-btn:hover {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      color: var(--ink);
+    }
+    .android-ks-btn { display: none; }
+
+    /* Master Switch Button */
+    .master-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-bright);
+      background: var(--glass-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .master-btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .master-btn:active { transform: translateY(0); }
+    .master-btn.is-on {
+      background: var(--btn-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .master-btn.is-locked {
+      background: linear-gradient(135deg, #f43f5e 0%, #ea580c 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.42);
+    }
+    .switch-track {
+      width: 30px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      position: relative;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+    .master-btn.is-on .switch-track,
+    .master-btn.is-locked .switch-track {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .switch-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .master-btn.is-on .switch-thumb,
+    .master-btn.is-locked .switch-thumb {
+      transform: translateX(14px);
+    }
+
+    /* ==================== 2-Column Desktop Cockpit Grid ==================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 372px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Glassmorphic Single-Elevation Panel */
+    .panel {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--reactor-a), var(--reactor-b), transparent);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* ==================== Left Cockpit: Kinetic Shield Reactor ==================== */
+    .reactor-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 0 8px;
+    }
+
+    .reactor-btn {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reactor-btn:hover { transform: scale(1.035); }
+    .reactor-btn:active { transform: scale(0.97); }
+    .reactor-btn:focus-visible {
+      outline: 2px solid var(--reactor-a);
+      outline-offset: 6px;
+    }
+
+    .reactor-halo {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--reactor-glow) 0%, transparent 72%);
+      animation: pulseRing 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    body[data-state="connecting"] .reactor-halo,
+    body[data-state="reconnecting"] .reactor-halo {
+      animation-duration: 1.2s;
+    }
+
+    .reactor-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .orbit-cw {
+      transform-origin: 72px 72px;
+      animation: spinSlow 18s linear infinite;
+    }
+    .orbit-ccw {
+      transform-origin: 72px 72px;
+      animation: spinRev 12s linear infinite;
+    }
+    body[data-state="connecting"] .orbit-cw,
+    body[data-state="reconnecting"] .orbit-cw { animation-duration: 3.5s; }
+    body[data-state="connecting"] .orbit-ccw,
+    body[data-state="reconnecting"] .orbit-ccw { animation-duration: 2.4s; }
+    body[data-state="disconnected"] .orbit-cw { animation-duration: 36s; }
+    body[data-state="disconnected"] .orbit-ccw { animation-duration: 28s; }
+
+    .reactor-core {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: var(--glass-strong);
+      border: 1.5px solid var(--border-bright);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        inset 0 0 24px var(--reactor-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 0.25s, box-shadow 0.3s;
+    }
+    body[data-state="connected"] .reactor-core {
+      border-color: var(--accent);
+    }
+    body[data-state="kill_locked"] .reactor-core,
+    body[data-state="reconnecting"] .reactor-core {
+      border-color: var(--danger);
+    }
+    .reactor-power-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--reactor-a);
+      filter: drop-shadow(0 0 10px var(--reactor-glow));
+      transition: color 0.3s;
+    }
+    .reactor-core-caption {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .state-headline {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted-2);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.connected {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft), 0 0 12px var(--accent);
+    }
+    .dot.locked {
+      background: var(--danger);
+      box-shadow: 0 0 0 4px var(--danger-soft), 0 0 12px var(--danger);
+    }
+    .dot.connecting {
+      background: var(--warn);
+      box-shadow: 0 0 0 4px var(--warn-soft), 0 0 12px var(--warn);
+    }
+
+    .ks-strip {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ks-indicator { font-weight: 700; color: var(--muted); }
+    .ks-indicator.active { color: var(--danger); }
+    .ks-indicator.protected { color: var(--accent); }
+    .reconn-info {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    /* Hero Action Buttons */
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.16s, border-color 0.16s, color 0.16s, box-shadow 0.18s, opacity 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+    .btn-primary {
+      flex: 1 1 130px;
+      min-width: 0;
+      background: var(--btn-grad);
+      color: #ffffff;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--btn-grad-hover);
+      transform: translateY(-1px);
+    }
+    .btn-dark {
+      background: var(--btn-grad);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .btn-dark:hover:not(:disabled) {
+      background: var(--btn-grad-hover);
+      transform: translateY(-1px);
+    }
+    .btn-danger {
+      flex: 0.9 1 110px;
+      min-width: 0;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(244, 63, 94, 0.24);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--glass-inset);
+      color: var(--ink-2);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      color: var(--ink);
+    }
+
+    /* Live Oscilloscope + Speed Telemetry */
+    .metrics-block {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric-cell {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border-soft);
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .metric-arrow-down { color: var(--rx-stroke); font-weight: 800; }
+    .metric-arrow-up { color: var(--tx-stroke); font-weight: 800; }
+    .metric-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .metric-sub {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .spark-wrap {
+      margin-top: 10px;
+      height: 62px;
+      border-radius: 11px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      position: relative;
+      padding: 4px 2px 0;
+    }
+    .spark-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .detail-line {
+      margin-top: 9px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Routing Mode & Tactile Switches */
+    .mode-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    .mode-btn {
+      min-width: 0;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mode-btn:hover:not(.active) { color: var(--ink); }
+    .mode-btn.active {
+      background: var(--btn-grad);
+      color: #ffffff;
+      box-shadow: 0 3px 12px var(--accent-glow);
+    }
+    .mode-hint {
+      margin-top: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .toggle-stack {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      line-height: 1.38;
+    }
+    .check-label input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 32px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .check-label input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .check-label input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .check-label input[type="checkbox"]:checked::after {
+      transform: translateX(14px);
+    }
+
+    /* Alert & Notice Banners */
+    .failover-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 11.5px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .warn-banner,
+    .error-box {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 11.5px;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .ok-box {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    /* ==================== Right Command Center: Nodes & Subscriptions ==================== */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .section-stat {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Inputs */
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input:not([type="checkbox"]), select, textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--glass-inset);
+      font-family: inherit;
+      transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+    select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    html[data-theme="crystal"] select option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    input:not([type="checkbox"]):focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    input.mono, textarea.mono {
+      font-family: var(--mono);
+      font-size: 12px;
+      user-select: text;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+      user-select: text;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .import-drawer {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+    .import-drawer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sub-list:empty { display: none; }
+    .sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 11px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .sub-title {
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sub-auto-bar, .rules-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      font-size: 11.5px;
+    }
+    .sub-auto-bar {
+      margin-bottom: 10px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rules-bar {
+      margin-top: 8px;
+    }
+    .rules-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .compact-select {
+      width: auto !important;
+      padding: 3px 8px !important;
+      font-size: 11px !important;
+      border-radius: 7px !important;
+      min-height: 0 !important;
+    }
+    .inline-status-note {
+      font-size: 11px;
+      color: var(--accent);
+      display: none;
+    }
+
+    .node-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 170px;
+    }
+    .search-input {
+      padding: 7px 10px 7px 30px !important;
+      font-size: 12px !important;
+      border-radius: 9px !important;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13px;
+      height: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    /* Filter Segmented Bar */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border-soft);
+    }
+    .filter-tab {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+    }
+    .filter-tab:hover { color: var(--ink); }
+    .filter-tab.active {
+      background: var(--glass-strong);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 9px;
+      background: var(--glass-inset);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+    .mini-btn:hover:not(:disabled) {
+      background: var(--glass-hover);
+      border-color: var(--border-bright);
+      color: var(--ink);
+    }
+    .del-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+    }
+    .del-btn:hover:not(:disabled) {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    /* Scannable High-Craft Node List */
+    .profile-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 368px;
+      overflow-y: auto;
+      background: var(--glass-inset);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.15s, border-color 0.15s, box-shadow 0.18s;
+    }
+    .profile-item:hover {
+      background: var(--glass-hover);
+      border-color: var(--border);
+      transform: translateY(-1px);
+    }
+    .profile-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.14);
+    }
+    .profile-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: transparent;
+      transition: all 0.15s;
+    }
+    .profile-item.active .profile-check {
+      border-color: transparent;
+      background: var(--btn-grad);
+      color: #ffffff;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .profile-left {
+      min-width: 0;
+      flex: 1;
+    }
+    .profile-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .profile-name {
+      font-weight: 700;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+    .profile-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .proto-txt {
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    /* Signal Bars + Tabular Latency */
+    .lat-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 74px;
+      justify-content: flex-end;
+    }
+    .sig-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 11px;
+    }
+    .sig-bar {
+      width: 2.5px;
+      border-radius: 1px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .sig-bar.on-fast { background: var(--accent); }
+    .sig-bar.on-mid { background: var(--warn); }
+    .sig-bar.on-slow { background: var(--danger); }
+
+    .lat-val {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: right;
+    }
+    .lat-fast { color: var(--accent); }
+    .lat-mid { color: var(--warn); }
+    .lat-slow { color: var(--danger); }
+    .lat-muted { color: var(--muted-2); font-weight: 500; }
+
+    .backup-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .backup-btn:hover { border-color: var(--border-bright); color: var(--ink); }
+    .backup-btn.is-backup {
+      border-color: var(--warn-border);
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .empty-state {
+      padding: 28px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Collapsible Node Parameters Panel */
+    .advanced-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      color: var(--ink);
+    }
+    .advanced-toggle:hover { opacity: 0.88; }
+    .advanced-summary {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .advanced-chevron {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-2);
+      flex-shrink: 0;
+    }
+    .advanced-body {
+      display: none;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .advanced-body.open { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    /* ==================== Terminal Diagnostic Log Modal ==================== */
+    .log-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 16, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .log-modal-backdrop.open { display: flex; }
+    .log-modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 84vh;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+    }
+    .log-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .log-modal-path {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 6px 16px;
+      background: var(--glass-inset);
+      border-bottom: 1px solid var(--border-soft);
+      word-break: break-all;
+    }
+    .log-pre {
+      margin: 0;
+      padding: 12px 16px;
+      flex: 1;
+      overflow: auto;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      background: #050811;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+    html[data-theme="crystal"] .log-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .log-line-err { color: #fb7185; font-weight: 600; }
+    .log-line-warn { color: #fbbf24; }
+    .log-line-info { color: #6ee7b7; }
+
+    /* Responsive Fallback (Narrow / Android WebView) */
+    @media (max-width: 820px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .profile-list { max-height: 420px; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 10px 22px; }
+      .header { flex-wrap: wrap; gap: 10px; }
+      .header-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .master-btn { flex: 1; justify-content: center; }
+      .grid { grid-template-columns: 1fr; }
+      .profile-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 8px 10px;
+        padding: 10px 11px;
+      }
+      .profile-check {
+        margin-top: 2px;
+      }
+      .profile-left {
+        flex: 1 1 calc(100% - 32px);
+        min-width: 0;
+      }
+      .profile-name {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        word-break: break-word;
+      }
+      .profile-right {
+        width: 100%;
+        padding-left: 28px;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .profile-right .lat-cluster {
+        min-width: 0;
+        justify-content: flex-start;
+        margin-right: auto;
+      }
+    }
+  </style>
+</head>
+<body data-state="disconnected">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+  </div>
+
+  <div class="shell">
+    <!-- Top Command Bar -->
+    <div class="header">
+      <div class="brand-wrap">
+        <div class="brand-icon-frame">
+          <img src="/icon.png" alt="AegisTUN" class="brand-icon" />
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-title-row">
+            <div class="brand">AegisTUN</div>
+            <div id="brandVer" class="brand-ver">v1.0.28</div>
+          </div>
+          <div id="brandMeta" class="meta">Wintun L3 TUN · 独立核心守护 · 主备故障转移 · WFP 断网锁</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="theme-switcher" role="group" aria-label="界面视觉主题">
+          <button id="themeAuroraBtn" class="theme-btn active" onclick="setTheme('aurora')">深空极光</button>
+          <button id="themeCyberBtn" class="theme-btn" onclick="setTheme('cyber')">赛博霓虹</button>
+          <button id="themeCrystalBtn" class="theme-btn" onclick="setTheme('crystal')">琉璃浅色</button>
+        </div>
+        <button class="log-btn" onclick="openLogsModal()">运行日志</button>
+        <button id="androidKsSettingsBtn" class="android-ks-btn" onclick="openAndroidVpnSettings()">系统断网锁</button>
+        <button id="masterToggleBtn" class="master-btn" onclick="toggleSoftware()">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span id="masterToggleLabel">启用此软件</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Column Desktop Cockpit -->
+    <div class="workspace-grid">
+      <!-- LEFT: Kinetic Shield Reactor + Oscilloscope + Routing Controls -->
+      <div class="col-stack">
+        <div class="panel">
+          <div class="reactor-stage">
+            <button id="reactorToggleBtn" type="button" class="reactor-btn" onclick="toggleSoftware()" title="点击快速启用或停用 AegisTUN">
+              <div class="reactor-halo" aria-hidden="true"></div>
+              <svg class="reactor-svg" viewBox="0 0 144 144" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGradA" x1="0" y1="0" x2="144" y2="144" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--reactor-a)" />
+                    <stop offset="100%" stop-color="var(--reactor-b)" />
+                  </linearGradient>
+                </defs>
+                <!-- Outer rotating arc -->
+                <g class="orbit-cw">
+                  <circle cx="72" cy="72" r="66" stroke="url(#ringGradA)" stroke-width="2" stroke-dasharray="54 22 14 22" stroke-linecap="round" opacity="0.88" />
+                </g>
+                <!-- Inner counter-rotating arc -->
+                <g class="orbit-ccw">
+                  <circle cx="72" cy="72" r="56" stroke="var(--reactor-b)" stroke-width="1.5" stroke-dasharray="8 12" stroke-linecap="round" opacity="0.65" />
+                </g>
+              </svg>
+              <div class="reactor-core">
+                <svg class="reactor-power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v10"></path>
+                  <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                </svg>
+                <span id="reactorCaption" class="reactor-core-caption">点击连接</span>
+              </div>
+            </button>
+
+            <div class="state-headline">
+              <span id="stateDot" class="dot"></span>
+              <span id="stateText">已停用（本地物理网卡直连）</span>
+            </div>
+            <div class="ks-strip">
+              <span id="ksKicker">WFP 内核断网锁</span>
+              <span aria-hidden="true">·</span>
+              <span id="ksText" class="ks-indicator">未激活</span>
+              <span id="reconnInfo" class="reconn-info"></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="btnConnect" class="btn-primary" onclick="connectVPN()">锁定 WFP 并启用分流隧道</button>
+            <button id="btnDisconnect" class="btn-danger" onclick="disconnectVPN()" disabled>断开并解锁</button>
+          </div>
+
+          <div id="failoverBanner" class="failover-banner"></div>
+          <div id="competingBanner" class="warn-banner"></div>
+          <div id="errBox" class="error-box"></div>
+
+          <!-- Live Throughput + Smooth Dual-Wave Oscilloscope -->
+          <div class="metrics-block">
+            <div class="metrics">
+              <div class="metric-cell">
+                <div class="metric-label"><span class="metric-arrow-down">↓</span><span>下载速率</span></div>
+                <div id="downSpeed" class="metric-val">0.0 KB/s</div>
+                <div id="totalRx" class="metric-sub">累计 0 B</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label"><span class="metric-arrow-up">↑</span><span>上传速率</span></div>
+                <div id="upSpeed" class="metric-val">0.0 KB/s</div>
+                <div id="totalTx" class="metric-sub">累计 0 B</div>
+              </div>
+            </div>
+            <div id="speedSpark" class="spark-wrap" aria-hidden="true">
+              <canvas id="waveCanvas" class="spark-canvas"></canvas>
+            </div>
+            <div id="routeInfo" class="detail-line">模式: 绕过中国大陆 · 物理出口: 待探测 · 虚拟网卡: AegisTUN</div>
+          </div>
+
+          <!-- Routing Mode & Switches -->
+          <div class="mode-section">
+            <div class="mode-switch">
+              <button id="modeBypassCnBtn" class="mode-btn active" onclick="setBypassCN(true)">绕过中国大陆（推荐）</button>
+              <button id="modeGlobalBtn" class="mode-btn" onclick="setBypassCN(false)">全局模式（全部代理）</button>
+            </div>
+            <div id="modeHint" class="mode-hint">除中国大陆及局域网外，电脑所有海外流量强制走隧道；国内网络与国内 DNS 走本地直连</div>
+            <div class="toggle-stack">
+              <label class="check-label">
+                <input id="autoReconnectChk" type="checkbox" checked />
+                <span>断线保持断网锁并自动重连（连续失败 3 次自动切换备用节点）</span>
+              </label>
+              <label class="check-label">
+                <input id="allowLanChk" type="checkbox" onchange="toggleAllowLAN(this.checked)" />
+                <span id="allowLanLabel">允许局域网与远程控制直连（ToDesk / 向日葵 / RustDesk 不断联）</span>
+              </label>
+            </div>
+            <div class="rules-bar">
+              <div class="rules-bar-row">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:700; color:var(--ink);">中国大陆分流规则集</div>
+                  <div id="rulesMetaText" class="profile-meta" style="margin-top:2px;">内置离线规则 · 校验中...</div>
+                </div>
+                <button id="btnUpdateRules" class="mini-btn sub-refresh-btn" onclick="updateCNRulesNow()">更新规则</button>
+              </div>
+              <div class="rules-bar-row">
+                <label class="check-label" style="font-size:11px;">
+                  <input id="autoUpdateRulesChk" type="checkbox" checked onchange="saveRulesSettings()" />
+                  <span>定期自动更新</span>
+                </label>
+                <select id="rulesIntervalSel" class="compact-select" onchange="saveRulesSettings()">
+                  <option value="3">每 3 天</option>
+                  <option value="7" selected>每 7 天</option>
+                  <option value="14">每 14 天</option>
+                </select>
+              </div>
+              <div id="rulesFeedback" class="inline-status-note"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Subscriptions, Searchable Node Directory & Advanced Parameters -->
+      <div class="col-stack">
+        <div class="panel">
+          <div class="section-head">
+            <div class="section-title-group">
+              <div class="section-title">订阅与节点控制台</div>
+              <div id="nodeCountStat" class="section-stat">0 个节点</div>
+              <div id="hotSwitchHint" class="section-stat" style="color:var(--accent); display:none;">· 点击节点无泄露热切换</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <input id="fileInput" type="file" accept=".json,.conf,.txt,.yaml,.yml" style="display:none;" onchange="importFromFile(this)" />
+              <button class="mini-btn" onclick="document.getElementById('fileInput').click()">本地文件</button>
+              <button class="mini-btn" onclick="toggleImportBox()">粘贴文本</button>
+            </div>
+          </div>
+
+          <div class="url-row">
+            <input id="httpsUrl" class="mono" placeholder="输入 https:// 订阅或配置链接 (Clash / Base64 / JSON / WireGuard)" onkeydown="if(event.key==='Enter'){importFromHttpsUrl();}" />
+            <button id="btnImportUrl" class="btn-dark" onclick="importFromHttpsUrl()">拉取导入</button>
+          </div>
+
+          <div id="importDrawer" class="import-drawer">
+            <textarea id="importText" class="mono" placeholder="支持粘贴：https:// 链接、vless://、ss://、WireGuard .conf、Clash YAML 或 sing-box JSON"></textarea>
+            <div class="import-drawer-actions">
+              <button class="btn-primary" onclick="importRawText()">解析并保存节点</button>
+              <button class="btn-secondary" onclick="toggleImportBox()">取消</button>
+            </div>
+          </div>
+
+          <div id="importOk" class="ok-box"></div>
+          <div id="subList" class="sub-list"></div>
+          <div id="subAutoBar" class="sub-auto-bar" style="display:none;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label class="check-label" style="font-size:11px;">
+                <input id="autoRefreshSubChk" type="checkbox" checked onchange="saveSubRefreshSettings()" />
+                <span>定时自动刷新并同步主/备节点</span>
+              </label>
+              <select id="subIntervalSel" class="compact-select" onchange="saveSubRefreshSettings()">
+                <option value="6">每 6 小时</option>
+                <option value="12" selected>每 12 小时</option>
+                <option value="24">每 24 小时</option>
+              </select>
+            </div>
+            <button id="btnRefreshAllSubs" class="mini-btn sub-refresh-btn" onclick="refreshAllSubscriptions()">全部刷新</button>
+          </div>
+
+          <div class="node-toolbar">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="nodeSearch" class="search-input" placeholder="搜索节点名称、地区、协议或地址..." oninput="renderProfiles()" />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="btnPingNow" class="mini-btn" onclick="triggerLatencyTest()">立即测速</button>
+              <button class="mini-btn" onclick="sortProfilesByLatency()">按延迟排序</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-tabs" role="tablist">
+              <button id="fltAllBtn" class="filter-tab active" onclick="setNodeFilter('all')">全部节点</button>
+              <button id="fltBackupBtn" class="filter-tab" onclick="setNodeFilter('backup')">已设备用</button>
+              <button id="fltFastBtn" class="filter-tab" onclick="setNodeFilter('fast')">低延迟 &lt;150ms</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <label class="check-label" style="font-size:11px;">
+                <input id="autoPingChk" type="checkbox" checked onchange="toggleAutoPing(this.checked)" />
+                <span>自动测速</span>
+              </label>
+              <span id="latencySummary" class="section-stat"></span>
+            </div>
+          </div>
+
+          <div id="profileList" class="profile-list"></div>
+        </div>
+
+        <!-- Collapsible Node Parameter Inspector -->
+        <div class="panel">
+          <button type="button" class="advanced-toggle" onclick="toggleAdvancedPanel()">
+            <div style="min-width:0; flex:1;">
+              <div class="section-title">当前节点参数（自动匹配协议）</div>
+              <div id="advancedSummary" class="advanced-summary">尚未选择节点 · 点击展开手动编辑</div>
+            </div>
+            <span id="advancedChevron" class="advanced-chevron">展开编辑 ▾</span>
+          </button>
+
+          <div id="advancedBody" class="advanced-body">
+            <div class="grid">
+              <div>
+                <label class="field-label">
+                  <span>协议类型</span>
+                  <span id="autoProtoBadge" style="font-weight:700; color:var(--accent); font-family:var(--mono);"></span>
+                </label>
+                <select id="protocol" onchange="toggleProtocolFields()">
+                  <option value="auto" selected>自动匹配（根据节点）</option>
+                  <option value="vless">手动：VLESS + TLS</option>
+                  <option value="vmess">手动：VMess</option>
+                  <option value="trojan">手动：Trojan</option>
+                  <option value="hysteria2">手动：Hysteria2</option>
+                  <option value="tuic">手动：TUIC</option>
+                  <option value="shadowsocks">手动：Shadowsocks</option>
+                  <option value="wireguard">手动：WireGuard</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label"><span>远端加密 DNS（隧道内）</span></label>
+                <input id="remoteDns" class="mono" value="tcp://8.8.8.8" oninput="updateAdvancedSummary()" />
+              </div>
+              <div>
+                <label class="field-label"><span>VPN 服务器地址（IP / 域名）</span></label>
+                <input id="server" class="mono" placeholder="203.0.113.10" oninput="updateAdvancedSummary()" />
+              </div>
+              <div>
+                <label class="field-label"><span>端口</span></label>
+                <input id="port" class="mono" type="number" value="443" oninput="updateAdvancedSummary()" />
+              </div>
+              <div id="vlessFields" class="full grid">
+                <div>
+                  <label class="field-label"><span>UUID</span></label>
+                  <input id="uuid" class="mono" placeholder="00000000-0000-0000-0000-000000000000" />
+                </div>
+                <div>
+                  <label class="field-label"><span>TLS SNI</span></label>
+                  <input id="sni" class="mono" placeholder="vpn.example.com" />
+                </div>
+              </div>
+              <div id="ssFields" class="full grid" style="display:none;">
+                <div>
+                  <label class="field-label"><span>加密方式</span></label>
+                  <input id="method" class="mono" value="2022-blake3-aes-128-gcm" />
+                </div>
+                <div>
+                  <label class="field-label"><span>密码 / Key</span></label>
+                  <input id="password" class="mono" type="password" />
+                </div>
+              </div>
+              <div id="wgFields" class="full grid" style="display:none;">
+                <div>
+                  <label class="field-label"><span>PrivateKey</span></label>
+                  <input id="wgPrivateKey" class="mono" type="password" />
+                </div>
+                <div>
+                  <label class="field-label"><span>Peer PublicKey</span></label>
+                  <input id="wgPeerPublicKey" class="mono" />
+                </div>
+                <div>
+                  <label class="field-label"><span>内网 IPv4 (Address)</span></label>
+                  <input id="wgLocalAddress" class="mono" value="10.66.66.2/32" />
+                </div>
+                <div>
+                  <label class="field-label"><span>PresharedKey（可选）</span></label>
+                  <input id="wgPresharedKey" class="mono" type="password" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Rotating Diagnostic Log Viewer Modal -->
+  <div id="logsModalBackdrop" class="log-modal-backdrop" onclick="if(event.target===this) closeLogsModal();">
+    <div class="log-modal">
+      <div class="log-modal-head">
+        <div class="section-title">本地运行与故障诊断日志（自动轮转）</div>
+        <div style="display:flex; gap:6px;">
+          <button class="mini-btn" onclick="refreshLogsModal()">刷新</button>
+          <button id="btnCopyLogs" class="mini-btn" onclick="copyLogsModal()">复制全部</button>
+          <button class="mini-btn" onclick="closeLogsModal()">关闭</button>
+        </div>
+      </div>
+      <div id="logsModalPath" class="log-modal-path">日志路径加载中...</div>
+      <pre id="logsModalPre" class="log-pre">正在读取本地日志...</pre>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN = "__AEGIS_TOKEN__";
+    let profiles = [];
+    let subscriptions = [];
+    let backupNodeIds = [];
+    let latencies = {};
+    let selectedProfileId = "";
+    let nodeFilter = "all";
+    let selectedProfileExtra = {
+      name: "",
+      detected_protocol: "",
+      network: "",
+      ws_path: "",
+      ws_host: "",
+      grpc_service_name: "",
+      flow: "",
+      reality_public_key: "",
+      reality_short_id: "",
+      fingerprint: "",
+      obfs: "",
+      obfs_password: "",
+      tls_enabled: false,
+      insecure: false,
+    };
+    let currentState = "disconnected";
+    let bypassCNMode = true;
+    let allowLANMode = false;
+    let lastStatusObj = null;
+    let advancedOpen = false;
+    let rawLogsCache = "";
+    let speedHistory = Array.from({ length: 30 }, () => ({ rx: 0, tx: 0 }));
+
+    function setTheme(themeName) {
+      const valid = ["aurora", "cyber", "crystal"].includes(themeName) ? themeName : "aurora";
+      document.documentElement.setAttribute("data-theme", valid);
+      try { localStorage.setItem("aegistun_ui_theme", valid); } catch {}
+      document.getElementById("themeAuroraBtn").classList.toggle("active", valid === "aurora");
+      document.getElementById("themeCyberBtn").classList.toggle("active", valid === "cyber");
+      document.getElementById("themeCrystalBtn").classList.toggle("active", valid === "crystal");
+      if (window.AegisAndroid && typeof window.AegisAndroid.setSystemTheme === "function") {
+        try { window.AegisAndroid.setSystemTheme(valid); } catch {}
+      }
+      renderSparkline();
+    }
+
+    (function initTheme() {
+      let saved = "aurora";
+      try { saved = localStorage.getItem("aegistun_ui_theme") || "aurora"; } catch {}
+      setTheme(saved);
+    })();
+
+    function setNodeFilter(mode) {
+      nodeFilter = mode;
+      document.getElementById("fltAllBtn").classList.toggle("active", mode === "all");
+      document.getElementById("fltBackupBtn").classList.toggle("active", mode === "backup");
+      document.getElementById("fltFastBtn").classList.toggle("active", mode === "fast");
+      renderProfiles();
+    }
+
+    async function toggleAllowLAN(enabled) {
+      allowLANMode = Boolean(enabled);
+      const res = await fetch("/api/allow-lan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ allow_lan: allowLANMode }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        document.getElementById("errBox").textContent = d.error || "切换局域网/远控直连失败";
+        document.getElementById("errBox").style.display = "block";
+      }
+    }
+
+    async function toggleBackupNode(profileId) {
+      const idx = backupNodeIds.indexOf(profileId);
+      if (idx >= 0) {
+        backupNodeIds.splice(idx, 1);
+      } else {
+        backupNodeIds.push(profileId);
+      }
+      renderProfiles();
+      const res = await fetch("/api/backup-nodes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ backup_node_ids: backupNodeIds }),
+      });
+      if (res.ok) {
+        const d = await res.json();
+        backupNodeIds = d.backup_node_ids || [];
+        renderProfiles();
+      }
+    }
+
+    async function openLogsModal() {
+      document.getElementById("logsModalBackdrop").classList.add("open");
+      await refreshLogsModal();
+    }
+
+    function closeLogsModal() {
+      document.getElementById("logsModalBackdrop").classList.remove("open");
+    }
+
+    async function refreshLogsModal() {
+      const pre = document.getElementById("logsModalPre");
+      const pathEl = document.getElementById("logsModalPath");
+      pre.textContent = "正在读取本地日志...";
+      try {
+        const res = await fetch("/api/logs", { headers: { "X-Aegis-Token": TOKEN } });
+        if (!res.ok) {
+          pre.textContent = "读取日志失败: HTTP " + res.status;
+          return;
+        }
+        const data = await res.json();
+        pathEl.textContent = "本地轮转日志文件: " + (data.path || "-");
+        const lines = data.lines || [];
+        rawLogsCache = lines.join("\n");
+        pre.textContent = "";
+        if (!lines.length) {
+          pre.textContent = "当前暂无日志记录。连接或切换节点后会自动记录详细诊断事件。";
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        for (const line of lines) {
+          const span = document.createElement("div");
+          if (line.includes("[ERR") || line.includes("[PANIC")) {
+            span.className = "log-line-err";
+          } else if (line.includes("[WARN")) {
+            span.className = "log-line-warn";
+          } else if (line.includes("[INFO")) {
+            span.className = "log-line-info";
+          }
+          span.textContent = line;
+          frag.appendChild(span);
+        }
+        pre.appendChild(frag);
+        pre.scrollTop = pre.scrollHeight;
+      } catch (e) {
+        pre.textContent = "读取日志异常: " + String(e);
+      }
+    }
+
+    async function copyLogsModal() {
+      const pre = document.getElementById("logsModalPre");
+      const btn = document.getElementById("btnCopyLogs");
+      try {
+        await navigator.clipboard.writeText(rawLogsCache || pre.textContent || "");
+        btn.textContent = "已复制";
+        setTimeout(() => { btn.textContent = "复制全部"; }, 1400);
+      } catch (e) {
+        btn.textContent = "复制失败";
+        setTimeout(() => { btn.textContent = "复制全部"; }, 1400);
+      }
+    }
+
+    function toggleAdvancedPanel() {
+      advancedOpen = !advancedOpen;
+      const body = document.getElementById("advancedBody");
+      const chev = document.getElementById("advancedChevron");
+      body.classList.toggle("open", advancedOpen);
+      chev.textContent = advancedOpen ? "收起 ▴" : "展开编辑 ▾";
+    }
+
+    function updateAdvancedSummary() {
+      const el = document.getElementById("advancedSummary");
+      const eff = detectEffectiveProtocol().toUpperCase();
+      const srv = document.getElementById("server").value.trim();
+      const port = document.getElementById("port").value.trim() || "443";
+      const name = selectedProfileExtra.name || "手动节点";
+      const sel = document.getElementById("protocol").value;
+      const modeText = sel === "auto" ? ("自动匹配 " + eff) : ("手动 " + eff);
+      if (!srv) {
+        el.textContent = "尚未选择节点 · 点击展开手动配置";
+        return;
+      }
+      el.textContent = name + " · " + modeText + " · " + srv + ":" + port;
+    }
+
+    /* Smooth Dual-Wave Spline Oscilloscope */
+    function renderSparkline() {
+      const canvas = document.getElementById("waveCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(120, Math.round(rect.width || 320));
+      const h = Math.max(44, Math.round(rect.height || 58));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const cs = getComputedStyle(document.documentElement);
+      const rxColor = (cs.getPropertyValue("--rx-stroke") || "#10b981").trim();
+      const txColor = (cs.getPropertyValue("--tx-stroke") || "#38bdf8").trim();
+
+      // Subtle horizontal reference grid
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+      ctx.lineWidth = 1;
+      for (const frac of [0.33, 0.66]) {
+        const y = Math.round(h * frac) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      const maxVal = Math.max(32768, ...speedHistory.map((p) => Math.max(p.rx, p.tx)));
+      const padTop = 7;
+      const padBottom = 3;
+      const plotH = h - padTop - padBottom;
+      const stepX = w / Math.max(1, speedHistory.length - 1);
+
+      const drawSeries = (getter, color, fillAlpha) => {
+        const pts = speedHistory.map((p, idx) => {
+          const val = currentState === "connected" ? getter(p) : 0;
+          const ratio = Math.min(1, val / maxVal);
+          const y = h - padBottom - Math.max(1.5, ratio * plotH);
+          return { x: idx * stepX, y };
+        });
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          const prev = pts[i - 1];
+          const cur = pts[i];
+          const cx = (prev.x + cur.x) / 2;
+          ctx.bezierCurveTo(cx, prev.y, cx, cur.y, cur.x, cur.y);
+        }
+
+        // Glow stroke
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.restore();
+
+        // Area gradient fill
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, color + fillAlpha);
+        grad.addColorStop(1, color + "00");
+        ctx.fillStyle = grad;
+        ctx.fill();
+      };
+
+      drawSeries((p) => p.tx, txColor, "33");
+      drawSeries((p) => p.rx, rxColor, "48");
+    }
+
+    window.addEventListener("resize", () => renderSparkline());
+
+    function detectEffectiveProtocol() {
+      const sel = document.getElementById("protocol").value;
+      if (sel && sel !== "auto") return sel;
+      if (selectedProfileExtra.detected_protocol) return selectedProfileExtra.detected_protocol;
+      const wgPriv = document.getElementById("wgPrivateKey").value.trim();
+      const wgPub = document.getElementById("wgPeerPublicKey").value.trim();
+      if (wgPriv || wgPub) return "wireguard";
+      const method = document.getElementById("method").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const uuid = document.getElementById("uuid").value.trim();
+      if (pass && method && !uuid) return "shadowsocks";
+      if (uuid) {
+        const lowerName = (selectedProfileExtra.name || "").toLowerCase();
+        if (lowerName.includes("vmess")) return "vmess";
+        return "vless";
+      }
+      if (pass) return "trojan";
+      return "vless";
+    }
+
+    function toggleProtocolFields() {
+      const sel = document.getElementById("protocol").value;
+      const eff = detectEffectiveProtocol();
+      const badge = document.getElementById("autoProtoBadge");
+      if (sel === "auto") {
+        const transportTag = selectedProfileExtra.network === "ws" ? " · WS" : (selectedProfileExtra.network === "grpc" ? " · gRPC" : "");
+        const tlsTag = selectedProfileExtra.tls_enabled ? " + TLS" : "";
+        badge.textContent = "已识别: " + eff.toUpperCase() + transportTag + tlsTag;
+      } else {
+        badge.textContent = "";
+      }
+      document.getElementById("vlessFields").style.display = (eff === "vless" || eff === "vmess" || eff === "tuic") ? "grid" : "none";
+      document.getElementById("ssFields").style.display = (eff === "shadowsocks" || eff === "trojan" || eff === "hysteria2") ? "grid" : "none";
+      document.getElementById("wgFields").style.display = eff === "wireguard" ? "grid" : "none";
+      updateAdvancedSummary();
+    }
+
+    function toggleImportBox() {
+      const el = document.getElementById("importDrawer");
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function applyProfile(p) {
+      selectedProfileId = p.id;
+      selectedProfileExtra = {
+        name: p.name || "",
+        detected_protocol: (p.protocol || "").toLowerCase(),
+        network: p.network || "",
+        ws_path: p.ws_path || "",
+        ws_host: p.ws_host || "",
+        grpc_service_name: p.grpc_service_name || "",
+        flow: p.flow || "",
+        reality_public_key: p.reality_public_key || "",
+        reality_short_id: p.reality_short_id || "",
+        fingerprint: p.fingerprint || "",
+        obfs: p.obfs || "",
+        obfs_password: p.obfs_password || "",
+        tls_enabled: Boolean(p.tls_enabled),
+        insecure: Boolean(p.insecure),
+      };
+      document.getElementById("protocol").value = "auto";
+      document.getElementById("server").value = p.server || "";
+      document.getElementById("port").value = p.server_port || 443;
+      document.getElementById("uuid").value = p.uuid || "";
+      document.getElementById("sni").value = p.sni || "";
+      document.getElementById("method").value = p.method || "2022-blake3-aes-128-gcm";
+      document.getElementById("password").value = p.password || "";
+      document.getElementById("wgPrivateKey").value = p.wg_private_key || "";
+      document.getElementById("wgPeerPublicKey").value = p.wg_peer_public_key || "";
+      document.getElementById("wgLocalAddress").value = p.wg_local_address || "10.66.66.2/32";
+      document.getElementById("wgPresharedKey").value = p.wg_preshared_key || "";
+      document.getElementById("remoteDns").value = p.remote_dns || "tcp://8.8.8.8";
+      toggleProtocolFields();
+      renderProfiles();
+    }
+
+    function fmtShortTime(ms) {
+      if (!ms || ms <= 0) return "";
+      const d = new Date(ms);
+      const pad = (n) => String(n).padStart(2, "0");
+      return pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+
+    function renderSubscriptions() {
+      const el = document.getElementById("subList");
+      const autoBar = document.getElementById("subAutoBar");
+      el.textContent = "";
+      if (autoBar) {
+        autoBar.style.display = subscriptions.length > 0 ? "flex" : "none";
+      }
+      for (const sub of subscriptions) {
+        const row = document.createElement("div");
+        row.className = "sub-row";
+
+        const left = document.createElement("div");
+        left.style.minWidth = "0";
+        left.style.flex = "1";
+        const title = document.createElement("div");
+        title.className = "sub-title";
+        title.textContent = "HTTPS 订阅 · " + (sub.name || sub.url);
+        const meta = document.createElement("div");
+        meta.className = "profile-meta";
+        const timePart = sub.updated_at ? (" · 更新于 " + fmtShortTime(sub.updated_at)) : "";
+        const errPart = sub.last_error ? (" · 上次同步失败") : "";
+        meta.textContent = sub.node_count + " 个节点" + timePart + errPart + " · " + sub.url;
+        if (sub.last_error) {
+          meta.title = "上次刷新失败: " + sub.last_error;
+        }
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.style.display = "flex";
+        right.style.gap = "5px";
+        right.style.flexShrink = "0";
+
+        const refreshBtn = document.createElement("button");
+        refreshBtn.className = "mini-btn sub-refresh-btn";
+        refreshBtn.textContent = "刷新";
+        refreshBtn.disabled = currentState === "connecting" || currentState === "reconnecting" || currentState === "kill_locked";
+        refreshBtn.onclick = () => importHttpsUrlValue(sub.url);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.textContent = "删除";
+        delBtn.onclick = async () => {
+          const res = await fetch("/api/subscriptions?id=" + encodeURIComponent(sub.id), {
+            method: "DELETE",
+            headers: { "X-Aegis-Token": TOKEN },
+          });
+          if (res.ok) {
+            const store = await res.json();
+            profiles = store.profiles || [];
+            subscriptions = store.subscriptions || [];
+            backupNodeIds = store.backup_node_ids || [];
+            renderSubscriptions();
+            renderProfiles();
+          }
+        };
+
+        right.appendChild(refreshBtn);
+        right.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(right);
+        el.appendChild(row);
+      }
+    }
+
+    async function saveSubRefreshSettings() {
+      const enabled = document.getElementById("autoRefreshSubChk")?.checked !== false;
+      const intervalH = parseInt(document.getElementById("subIntervalSel")?.value || "12", 10) || 12;
+      await fetch("/api/subscriptions/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ auto_refresh_sub: enabled, sub_refresh_interval_h: intervalH }),
+      }).catch(() => {});
+    }
+
+    async function refreshAllSubscriptions() {
+      const okBox = document.getElementById("importOk");
+      const errBox = document.getElementById("errBox");
+      const btn = document.getElementById("btnRefreshAllSubs");
+      okBox.style.display = "none";
+      if (btn) { btn.disabled = true; btn.textContent = "同步中..."; }
+      try {
+        const res = await fetch("/api/subscriptions/refresh-all", {
+          method: "POST",
+          headers: { "X-Aegis-Token": TOKEN },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.error || "刷新全部订阅失败";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+        profiles = data.profiles || [];
+        subscriptions = data.subscriptions || [];
+        if (Array.isArray(data.backup_node_ids)) backupNodeIds = data.backup_node_ids;
+        renderSubscriptions();
+        renderProfiles();
+        const reloadHint = data.active_reloaded ? "，当前运行节点已无泄露热切至新配置" : "";
+        okBox.textContent = "已同步 " + (data.updated_count || 0) + " 个订阅，共 " + (data.total_nodes || 0) + " 个节点（备用池已自动同步" + reloadHint + "）。";
+        okBox.style.display = "block";
+      } finally {
+        if (btn) {
+          btn.textContent = "全部刷新";
+          btn.disabled = currentState === "connecting" || currentState === "reconnecting" || currentState === "kill_locked";
+        }
+      }
+    }
+
+    function renderRulesStatus(data) {
+      if (!data) return;
+      const metaEl = document.getElementById("rulesMetaText");
+      const chk = document.getElementById("autoUpdateRulesChk");
+      const sel = document.getElementById("rulesIntervalSel");
+      if (chk && typeof data.auto_update_rules === "boolean") chk.checked = data.auto_update_rules;
+      if (sel && data.rules_update_interval_d) {
+        const val = String(data.rules_update_interval_d);
+        if ([...sel.options].some((o) => o.value === val)) sel.value = val;
+      }
+      const r = data.rules || {};
+      const totalKB = Math.round(((r.geoip_size || 0) + (r.geosite_size || 0)) / 1024);
+      if (metaEl) {
+        if (r.updated_at && r.updated_at > 0) {
+          const mirrorPart = r.mirror ? (" · " + r.mirror) : "";
+          metaEl.textContent = "已更新 " + fmtShortTime(r.updated_at) + " · " + totalKB + " KB" + mirrorPart;
+        } else {
+          metaEl.textContent = "内置离线版 · " + totalKB + " KB（支持一键在线更新）";
+        }
+      }
+    }
+
+    async function loadRulesStatus() {
+      const res = await fetch("/api/rules/status", { headers: { "X-Aegis-Token": TOKEN } }).catch(() => null);
+      if (res && res.ok) {
+        renderRulesStatus(await res.json());
+      }
+    }
+
+    async function saveRulesSettings() {
+      const enabled = document.getElementById("autoUpdateRulesChk")?.checked !== false;
+      const intervalD = parseInt(document.getElementById("rulesIntervalSel")?.value || "7", 10) || 7;
+      const res = await fetch("/api/rules/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ auto_update_rules: enabled, rules_update_interval_d: intervalD }),
+      }).catch(() => null);
+      if (res && res.ok) {
+        renderRulesStatus(await res.json());
+      }
+    }
+
+    async function updateCNRulesNow() {
+      const btn = document.getElementById("btnUpdateRules");
+      const fb = document.getElementById("rulesFeedback");
+      const errBox = document.getElementById("errBox");
+      if (fb) fb.style.display = "none";
+      if (btn) { btn.disabled = true; btn.textContent = "更新中..."; }
+      try {
+        const res = await fetch("/api/rules/update", {
+          method: "POST",
+          headers: { "X-Aegis-Token": TOKEN },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.error || "更新中国大陆分流规则失败";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+        renderRulesStatus(data);
+        if (fb) {
+          fb.textContent = data.changed
+            ? (data.reloaded ? "已拉取最新中国分流规则并无泄露热重载生效。" : "已拉取最新中国分流规则，下次连接自动生效。")
+            : "当前中国大陆分流规则已是最新版本。";
+          fb.style.display = "block";
+        }
+      } finally {
+        if (btn) {
+          btn.textContent = "更新规则";
+          btn.disabled = currentState === "connecting" || currentState === "reconnecting" || currentState === "kill_locked";
+        }
+      }
+    }
+
+    function formatLatencyNode(id) {
+      const item = latencies[id];
+      if (!item) return { text: "测速中", cls: "lat-muted", level: 0, tone: "" };
+      if (item.status === "blocked") return { text: "已锁", cls: "lat-muted", level: 0, tone: "" };
+      if (item.status === "timeout" || item.latency_ms < 0) return { text: "超时", cls: "lat-slow", level: 0, tone: "slow" };
+      const ms = item.latency_ms;
+      if (ms < 100) return { text: ms + " ms", cls: "lat-fast", level: 4, tone: "fast" };
+      if (ms < 180) return { text: ms + " ms", cls: "lat-fast", level: 3, tone: "fast" };
+      if (ms < 280) return { text: ms + " ms", cls: "lat-mid", level: 2, tone: "mid" };
+      return { text: ms + " ms", cls: "lat-slow", level: 1, tone: "slow" };
+    }
+
+    function buildSignalBars(level, tone) {
+      const wrap = document.createElement("span");
+      wrap.className = "sig-bars";
+      const heights = [3, 5.5, 8, 11];
+      for (let i = 0; i < 4; i++) {
+        const b = document.createElement("span");
+        b.className = "sig-bar" + (i < level ? (" on-" + tone) : "");
+        b.style.height = heights[i] + "px";
+        wrap.appendChild(b);
+      }
+      return wrap;
+    }
+
+    function renderProfiles() {
+      const listEl = document.getElementById("profileList");
+      const countEl = document.getElementById("nodeCountStat");
+      const latSumEl = document.getElementById("latencySummary");
+      const query = (document.getElementById("nodeSearch")?.value || "").trim().toLowerCase();
+
+      const okCount = profiles.filter((p) => {
+        const l = latencies[p.id];
+        return l && l.status === "ok" && l.latency_ms >= 0;
+      }).length;
+      const backupTag = backupNodeIds.length > 0 ? (" · 备用 " + backupNodeIds.length) : "";
+      countEl.textContent = profiles.length + " 个节点" + backupTag;
+      latSumEl.textContent = profiles.length > 0 ? (okCount + "/" + profiles.length + " 可达") : "";
+
+      listEl.textContent = "";
+      if (!profiles.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "暂无已导入节点，可在上方输入 https:// 订阅链接或导入本地配置文件。";
+        listEl.appendChild(empty);
+        updateRouteLineWithLatency();
+        return;
+      }
+
+      let filtered = profiles;
+      if (nodeFilter === "backup") {
+        filtered = filtered.filter((p) => backupNodeIds.includes(p.id));
+      } else if (nodeFilter === "fast") {
+        filtered = filtered.filter((p) => {
+          const l = latencies[p.id];
+          return l && l.status === "ok" && l.latency_ms >= 0 && l.latency_ms < 150;
+        });
+      }
+      if (query) {
+        filtered = filtered.filter((p) => {
+          const hay = ((p.name || "") + " " + (p.server || "") + " " + (p.protocol || "")).toLowerCase();
+          return hay.includes(query);
+        });
+      }
+
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = query ? ("没有匹配 “" + query + "” 的节点。") : "当前筛选条件下暂无节点。";
+        listEl.appendChild(empty);
+        updateRouteLineWithLatency();
+        return;
+      }
+
+      for (const p of filtered) {
+        const row = document.createElement("div");
+        row.className = "profile-item" + (p.id === selectedProfileId ? " active" : "");
+        row.onclick = () => onSelectProfile(p);
+
+        const check = document.createElement("span");
+        check.className = "profile-check";
+        check.textContent = "✓";
+
+        const left = document.createElement("div");
+        left.className = "profile-left";
+        const title = document.createElement("div");
+        title.className = "profile-name";
+        title.textContent = p.name || p.server;
+        const meta = document.createElement("div");
+        meta.className = "profile-meta";
+        const protoSpan = document.createElement("span");
+        protoSpan.className = "proto-txt";
+        protoSpan.textContent = (p.protocol || "").toUpperCase();
+        meta.appendChild(protoSpan);
+        meta.appendChild(document.createTextNode(" · " + p.server + ":" + p.server_port));
+        left.appendChild(title);
+        left.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.className = "profile-right";
+
+        const latInfo = formatLatencyNode(p.id);
+        const latCluster = document.createElement("span");
+        latCluster.className = "lat-cluster";
+        if (latInfo.level > 0) {
+          latCluster.appendChild(buildSignalBars(latInfo.level, latInfo.tone));
+        }
+        const latSpan = document.createElement("span");
+        latSpan.className = "lat-val " + latInfo.cls;
+        latSpan.textContent = latInfo.text;
+        latCluster.appendChild(latSpan);
+
+        const backupIdx = backupNodeIds.indexOf(p.id);
+        const backupBtn = document.createElement("button");
+        backupBtn.className = "backup-btn" + (backupIdx >= 0 ? " is-backup" : "");
+        backupBtn.textContent = backupIdx >= 0 ? ("备用 #" + (backupIdx + 1)) : "设为备用";
+        backupBtn.title = "主节点连续重连失败 3 次时按顺序自动切换至备用节点，主节点恢复后立即切回";
+        backupBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          toggleBackupNode(p.id);
+        };
+
+        const del = document.createElement("button");
+        del.className = "del-btn";
+        del.textContent = "删除";
+        del.onclick = async (ev) => {
+          ev.stopPropagation();
+          const res = await fetch("/api/profiles?id=" + encodeURIComponent(p.id), {
+            method: "DELETE",
+            headers: { "X-Aegis-Token": TOKEN },
+          });
+          if (res.ok) {
+            const store = await res.json();
+            profiles = store.profiles || [];
+            subscriptions = store.subscriptions || [];
+            backupNodeIds = store.backup_node_ids || [];
+            renderProfiles();
+          }
+        };
+
+        right.appendChild(latCluster);
+        right.appendChild(backupBtn);
+        right.appendChild(del);
+        row.appendChild(check);
+        row.appendChild(left);
+        row.appendChild(right);
+        listEl.appendChild(row);
+      }
+      updateRouteLineWithLatency();
+    }
+
+    async function triggerLatencyTest() {
+      const btn = document.getElementById("btnPingNow");
+      btn.disabled = true;
+      btn.textContent = "测速中...";
+      try {
+        const res = await fetch("/api/latency/test", {
+          method: "POST",
+          headers: { "X-Aegis-Token": TOKEN },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          latencies = data.latencies || {};
+          renderProfiles();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "立即测速";
+      }
+    }
+
+    async function toggleAutoPing(enabled) {
+      await fetch("/api/latency/auto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ enabled }),
+      });
+    }
+
+    function sortProfilesByLatency() {
+      const score = (id) => {
+        const l = latencies[id];
+        if (!l || l.status !== "ok" || l.latency_ms < 0) return 999999;
+        return l.latency_ms;
+      };
+      profiles.sort((a, b) => score(a.id) - score(b.id));
+      renderProfiles();
+    }
+
+    async function loadProfiles() {
+      const [res, latRes] = await Promise.all([
+        fetch("/api/profiles", { headers: { "X-Aegis-Token": TOKEN } }),
+        fetch("/api/latency", { headers: { "X-Aegis-Token": TOKEN } }),
+      ]);
+      if (latRes.ok) {
+        const latData = await latRes.json();
+        latencies = latData.latencies || {};
+        document.getElementById("autoPingChk").checked = latData.auto_ping !== false;
+      }
+      if (res.ok) {
+        const store = await res.json();
+        profiles = store.profiles || [];
+        subscriptions = store.subscriptions || [];
+        backupNodeIds = store.backup_node_ids || [];
+        if (typeof store.allow_lan === "boolean") {
+          allowLANMode = store.allow_lan;
+          const chk = document.getElementById("allowLanChk");
+          if (chk) chk.checked = allowLANMode;
+        }
+        const subAutoChk = document.getElementById("autoRefreshSubChk");
+        if (subAutoChk) subAutoChk.checked = store.auto_refresh_sub !== false;
+        const subIntSel = document.getElementById("subIntervalSel");
+        if (subIntSel && store.sub_refresh_interval_h) {
+          const v = String(store.sub_refresh_interval_h);
+          if ([...subIntSel.options].some((o) => o.value === v)) subIntSel.value = v;
+        }
+        renderSubscriptions();
+        if (profiles.length > 0 && !selectedProfileId) {
+          const lastMatch = store.last_active_node_id ? profiles.find((p) => p.id === store.last_active_node_id) : null;
+          applyProfile(lastMatch || profiles[0]);
+        } else {
+          renderProfiles();
+        }
+      }
+      loadRulesStatus();
+    }
+
+    async function importHttpsUrlValue(urlStr) {
+      const okBox = document.getElementById("importOk");
+      const errBox = document.getElementById("errBox");
+      const btn = document.getElementById("btnImportUrl");
+      okBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "拉取中...";
+      try {
+        const res = await fetch("/api/import-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+          body: JSON.stringify({ url: urlStr }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          errBox.textContent = data.error || "HTTPS 链接导入失败";
+          errBox.style.display = "block";
+          return;
+        }
+        errBox.style.display = "none";
+        profiles = data.profiles || [];
+        subscriptions = data.subscriptions || [];
+        if (Array.isArray(data.backup_node_ids)) backupNodeIds = data.backup_node_ids;
+        renderSubscriptions();
+        if (data.imported && data.imported.length > 0) {
+          applyProfile(data.imported[0]);
+          okBox.textContent = "已从 HTTPS 链接成功导入 " + data.imported.length + " 个节点。";
+          okBox.style.display = "block";
+        }
+        document.getElementById("httpsUrl").value = "";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "拉取导入";
+      }
+    }
+
+    function importFromHttpsUrl() {
+      const v = document.getElementById("httpsUrl").value.trim();
+      if (!v) return;
+      importHttpsUrlValue(v);
+    }
+
+    async function submitImport(raw) {
+      const okBox = document.getElementById("importOk");
+      const errBox = document.getElementById("errBox");
+      okBox.style.display = "none";
+      const res = await fetch("/api/import", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ raw }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        errBox.textContent = data.error || "导入失败";
+        errBox.style.display = "block";
+        return;
+      }
+      errBox.style.display = "none";
+      profiles = data.profiles || [];
+      subscriptions = data.subscriptions || [];
+      if (Array.isArray(data.backup_node_ids)) backupNodeIds = data.backup_node_ids;
+      renderSubscriptions();
+      if (data.imported && data.imported.length > 0) {
+        applyProfile(data.imported[0]);
+        okBox.textContent = "成功导入 " + data.imported.length + " 个节点配置并已持久化保存。";
+        okBox.style.display = "block";
+      }
+      document.getElementById("importText").value = "";
+      document.getElementById("importDrawer").style.display = "none";
+    }
+
+    function importRawText() { submitImport(document.getElementById("importText").value); }
+
+    function importFromFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => submitImport(String(reader.result || ""));
+      reader.readAsText(file);
+      input.value = "";
+    }
+
+    function fmtSpeed(bps) {
+      if (bps >= 1048576) return (bps / 1048576).toFixed(2) + " MB/s";
+      if (bps >= 1024) return (bps / 1024).toFixed(1) + " KB/s";
+      return bps + " B/s";
+    }
+    function fmtBytes(b) {
+      if (b >= 1073741824) return (b / 1073741824).toFixed(2) + " GB";
+      if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+      if (b >= 1024) return (b / 1024).toFixed(1) + " KB";
+      return b + " B";
+    }
+
+    let isSoftwareEnabled = false;
+    let isSwitchingNode = false;
+
+    async function onSelectProfile(p) {
+      if (isSwitchingNode || currentState === "connecting") return;
+      const shouldHotSwitch = isSoftwareEnabled || currentState === "connected" || currentState === "reconnecting" || currentState === "kill_locked";
+      if (!shouldHotSwitch) {
+        applyProfile(p);
+        return;
+      }
+      if (p.id === selectedProfileId && currentState === "connected") {
+        return;
+      }
+
+      const prevId = selectedProfileId;
+      const prevProfile = profiles.find((item) => item.id === prevId);
+      applyProfile(p);
+      isSwitchingNode = true;
+      const errBox = document.getElementById("errBox");
+      const hintEl = document.getElementById("hotSwitchHint");
+      if (hintEl) {
+        hintEl.textContent = "· 正在无泄露热切换至 " + (p.name || p.server) + "...";
+        hintEl.style.display = "inline";
+      }
+      try {
+        const res = await fetch("/api/switch-node", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+          body: JSON.stringify(buildCurrentPayload()),
+        });
+        if (!res.ok) {
+          const d = await res.json().catch(() => ({}));
+          errBox.textContent = d.error || "热切换节点失败";
+          errBox.style.display = "block";
+          if (currentState === "connected" && prevProfile) {
+            applyProfile(prevProfile);
+          }
+        } else {
+          errBox.style.display = "none";
+        }
+      } catch (e) {
+        errBox.textContent = "热切换节点请求失败";
+        errBox.style.display = "block";
+        if (currentState === "connected" && prevProfile) {
+          applyProfile(prevProfile);
+        }
+      } finally {
+        isSwitchingNode = false;
+        if (hintEl) {
+          hintEl.textContent = "· 点击节点无泄露热切换";
+          hintEl.style.display = isSoftwareEnabled ? "inline" : "none";
+        }
+      }
+    }
+
+    function buildCurrentPayload() {
+      return {
+        id: selectedProfileId || "",
+        name: selectedProfileExtra.name || "",
+        protocol: document.getElementById("protocol").value || "auto",
+        profile_protocol: selectedProfileExtra.detected_protocol || "",
+        server: document.getElementById("server").value.trim(),
+        server_port: Number(document.getElementById("port").value),
+        uuid: document.getElementById("uuid").value.trim(),
+        sni: document.getElementById("sni").value.trim(),
+        network: selectedProfileExtra.network,
+        ws_path: selectedProfileExtra.ws_path,
+        ws_host: selectedProfileExtra.ws_host,
+        grpc_service_name: selectedProfileExtra.grpc_service_name,
+        flow: selectedProfileExtra.flow,
+        reality_public_key: selectedProfileExtra.reality_public_key,
+        reality_short_id: selectedProfileExtra.reality_short_id,
+        fingerprint: selectedProfileExtra.fingerprint,
+        obfs: selectedProfileExtra.obfs,
+        obfs_password: selectedProfileExtra.obfs_password,
+        tls_enabled: selectedProfileExtra.tls_enabled,
+        insecure: selectedProfileExtra.insecure,
+        method: document.getElementById("method").value.trim(),
+        password: document.getElementById("password").value,
+        wg_private_key: document.getElementById("wgPrivateKey").value.trim(),
+        wg_peer_public_key: document.getElementById("wgPeerPublicKey").value.trim(),
+        wg_local_address: document.getElementById("wgLocalAddress").value.trim(),
+        wg_preshared_key: document.getElementById("wgPresharedKey").value.trim(),
+        remote_dns: document.getElementById("remoteDns").value.trim(),
+      };
+    }
+
+    function renderModeButtons() {
+      const cnBtn = document.getElementById("modeBypassCnBtn");
+      const glBtn = document.getElementById("modeGlobalBtn");
+      const hint = document.getElementById("modeHint");
+      const btnConn = document.getElementById("btnConnect");
+      const isAndroid = Boolean(window.AegisAndroid);
+      const devWord = isAndroid ? "手机" : "电脑";
+      cnBtn.className = "mode-btn" + (bypassCNMode ? " active" : "");
+      glBtn.className = "mode-btn" + (!bypassCNMode ? " active" : "");
+      hint.textContent = bypassCNMode
+        ? "除中国大陆及局域网外，" + devWord + "所有海外流量强制走隧道；国内网络与国内 DNS 走本地直连"
+        : "全局模式：" + devWord + "全部网络（含中国大陆）均强制走 VPN 隧道，不放行物理网卡直连";
+      if (isAndroid) {
+        btnConn.textContent = bypassCNMode ? "启用分流隧道" : "启用全局隧道";
+      } else {
+        btnConn.textContent = bypassCNMode ? "锁定 WFP 并启用分流" : "锁定 WFP 并全局代理";
+      }
+    }
+
+    async function setBypassCN(bypass) {
+      bypassCNMode = Boolean(bypass);
+      renderModeButtons();
+      const res = await fetch("/api/route-mode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ bypass_cn: bypassCNMode }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        document.getElementById("errBox").textContent = d.error || "切换分流模式失败";
+        document.getElementById("errBox").style.display = "block";
+      }
+    }
+
+    function renderStatus(st) {
+      const dot = document.getElementById("stateDot");
+      const text = document.getElementById("stateText");
+      const ks = document.getElementById("ksText");
+      const reconnInfo = document.getElementById("reconnInfo");
+      const reactorCap = document.getElementById("reactorCaption");
+      const masterBtn = document.getElementById("masterToggleBtn");
+      const masterLbl = document.getElementById("masterToggleLabel");
+      const btnConn = document.getElementById("btnConnect");
+      const btnDisc = document.getElementById("btnDisconnect");
+      const btnImportUrl = document.getElementById("btnImportUrl");
+      const errBox = document.getElementById("errBox");
+
+      if (typeof st.bypass_cn === "boolean") {
+        bypassCNMode = st.bypass_cn;
+        renderModeButtons();
+      }
+      if (typeof st.allow_lan === "boolean") {
+        allowLANMode = st.allow_lan;
+        const lanChk = document.getElementById("allowLanChk");
+        if (lanChk) lanChk.checked = allowLANMode;
+      }
+
+      const foBanner = document.getElementById("failoverBanner");
+      if (foBanner) {
+        if (st.using_backup && st.state === "connected") {
+          foBanner.textContent = "已自动故障转移至备用节点「" + (st.active_node_name || st.resolved_server_ip) + "」· 后台正通过真实代理握手校验主节点「" + (st.primary_node_name || "主节点") + "」，恢复后将自动切回";
+          foBanner.style.display = "block";
+        } else {
+          foBanner.style.display = "none";
+        }
+      }
+
+      const compBanner = document.getElementById("competingBanner");
+      if (compBanner) {
+        if (Array.isArray(st.competing_nics) && st.competing_nics.length > 0 && st.enabled) {
+          compBanner.textContent = "检测到其他虚拟/VPN 网卡同时持有默认路由（" + st.competing_nics.join("、") + "），可能与 AegisTUN 抢占路由表，建议关闭其他代理软件。";
+          compBanner.style.display = "block";
+        } else {
+          compBanner.style.display = "none";
+        }
+      }
+
+      currentState = st.state || "disconnected";
+      document.body.setAttribute("data-state", currentState);
+
+      const urlFetchBlocked = currentState === "connecting" || currentState === "reconnecting" || currentState === "kill_locked";
+      btnImportUrl.disabled = urlFetchBlocked;
+      document.querySelectorAll(".sub-refresh-btn").forEach((b) => { b.disabled = urlFetchBlocked; });
+
+      isSoftwareEnabled = Boolean(st.enabled || st.kill_switch_active);
+      const hotHint = document.getElementById("hotSwitchHint");
+      if (hotHint && !isSwitchingNode) {
+        hotHint.textContent = "· 点击节点无泄露热切换";
+        hotHint.style.display = isSoftwareEnabled ? "inline" : "none";
+      }
+      masterBtn.className = "master-btn" + (
+        st.state === "kill_locked" ? " is-locked" : (isSoftwareEnabled ? " is-on" : "")
+      );
+      masterLbl.textContent = isSoftwareEnabled ? "已启用 · 停用" : "启用此软件";
+
+      dot.className = "dot";
+      ks.className = "ks-indicator";
+      reconnInfo.textContent = "";
+
+      if (st.state === "connected") {
+        dot.classList.add("connected");
+        text.textContent = bypassCNMode
+          ? "智能分流加密中"
+          : "全局 TUN 接管中";
+        ks.textContent = bypassCNMode ? "海外防泄露保护中" : "已激活（零泄露）";
+        ks.classList.add("protected");
+        reactorCap.textContent = "已加密保护";
+        btnConn.disabled = true;
+        btnDisc.disabled = false;
+      } else if (st.state === "connecting") {
+        dot.classList.add("connecting");
+        text.textContent = window.AegisAndroid ? "正在建立加密隧道..." : "WFP 已锁定，建连中...";
+        ks.textContent = "预连接锁定中";
+        ks.classList.add("active");
+        reactorCap.textContent = "正在连接";
+        btnConn.disabled = true;
+        btnDisc.disabled = false;
+      } else if (st.state === "reconnecting") {
+        dot.classList.add("locked");
+        text.textContent = "全系统断网保护中";
+        ks.textContent = "强制断网锁定";
+        ks.classList.add("active");
+        reconnInfo.textContent = "· 重连 #" + (st.reconnect_attempts || 0);
+        reactorCap.textContent = "自动重连中";
+        btnConn.disabled = true;
+        btnDisc.disabled = false;
+      } else if (st.state === "kill_locked") {
+        dot.classList.add("locked");
+        text.textContent = "隧道已断开 · 断网锁定";
+        ks.textContent = "强制阻断直连";
+        ks.classList.add("active");
+        reactorCap.textContent = "点击解锁";
+        btnConn.disabled = false;
+        btnDisc.disabled = false;
+      } else {
+        text.textContent = "已停用（本地物理网卡直连）";
+        ks.textContent = "未激活";
+        reactorCap.textContent = "点击连接";
+        btnConn.disabled = false;
+        btnDisc.disabled = true;
+      }
+
+      const sp = st.speed || {};
+      const rx = sp.download_bps || 0;
+      const tx = sp.upload_bps || 0;
+      document.getElementById("downSpeed").textContent = fmtSpeed(rx);
+      document.getElementById("upSpeed").textContent = fmtSpeed(tx);
+      document.getElementById("totalRx").textContent = "累计 " + fmtBytes(sp.total_rx || 0);
+      document.getElementById("totalTx").textContent = "累计 " + fmtBytes(sp.total_tx || 0);
+
+      speedHistory = speedHistory.slice(1).concat([{ rx, tx }]);
+      renderSparkline();
+
+      lastStatusObj = st;
+      updateRouteLineWithLatency();
+
+      if (st.last_error) {
+        errBox.textContent = st.last_error;
+        errBox.style.display = "block";
+      } else {
+        errBox.style.display = "none";
+      }
+    }
+
+    function updateRouteLineWithLatency() {
+      const st = lastStatusObj || {};
+      const selLat = selectedProfileId ? formatLatencyNode(selectedProfileId).text : "-";
+      const modeLabel = bypassCNMode ? "分流" : "全局";
+      const dnsPart = st.active_dns ? (" · DNS " + st.active_dns) : "";
+      document.getElementById("routeInfo").textContent =
+        modeLabel +
+        " · 出口 " + (st.physical_nic || "待探测") +
+        " · IP " + (st.resolved_server_ip || "-") +
+        " · " + selLat + dnsPart;
+    }
+
+    function openAndroidVpnSettings() {
+      if (window.AegisAndroid && typeof window.AegisAndroid.openVpnSettings === "function") {
+        window.AegisAndroid.openVpnSettings();
+      }
+    }
+
+    let pendingAndroidConnect = false;
+    window.__onAegisVpnPermissionResult = function (granted) {
+      if (granted && pendingAndroidConnect) {
+        pendingAndroidConnect = false;
+        connectVPN();
+      } else if (!granted) {
+        pendingAndroidConnect = false;
+        document.getElementById("errBox").textContent = "已取消 Android VPN 授权，请允许 VPN 连接请求后再启用。";
+        document.getElementById("errBox").style.display = "block";
+      }
+    };
+
+    if (window.AegisAndroid) {
+      const bv = document.getElementById("brandVer");
+      if (bv) bv.textContent = "v1.0.28";
+      const bm = document.getElementById("brandMeta");
+      if (bm) bm.textContent = "Android VpnService · 主备故障转移 · 双 DNS 自愈";
+      const ksBtn = document.getElementById("androidKsSettingsBtn");
+      if (ksBtn) ksBtn.style.display = "inline-flex";
+      const ksKicker = document.getElementById("ksKicker");
+      if (ksKicker) ksKicker.textContent = "系统 VPN 断网保护";
+      const btnDisc = document.getElementById("btnDisconnect");
+      if (btnDisc) btnDisc.textContent = "断开连接";
+      const lanLbl = document.getElementById("allowLanLabel");
+      if (lanLbl) lanLbl.textContent = "允许局域网设备直连（192.168.x.x / 10.x.x.x 内网直通）";
+    }
+
+    async function toggleSoftware() {
+      const nextEnabled = !isSoftwareEnabled;
+      const autoReconnect = document.getElementById("autoReconnectChk").checked;
+      const res = await fetch("/api/toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({
+          enabled: nextEnabled,
+          auto_reconnect: autoReconnect,
+          bypass_cn: bypassCNMode,
+          config: nextEnabled ? buildCurrentPayload() : null,
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        if (d.error === "NEED_VPN_PERMISSION" && window.AegisAndroid) {
+          pendingAndroidConnect = true;
+          window.AegisAndroid.requestVpnPermission();
+          return;
+        }
+        document.getElementById("errBox").textContent = d.error || "切换失败";
+        document.getElementById("errBox").style.display = "block";
+      }
+    }
+
+    async function connectVPN() {
+      const autoReconnect = document.getElementById("autoReconnectChk").checked;
+      const res = await fetch("/api/toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({
+          enabled: true,
+          auto_reconnect: autoReconnect,
+          bypass_cn: bypassCNMode,
+          config: buildCurrentPayload(),
+        }),
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        if (d.error === "NEED_VPN_PERMISSION" && window.AegisAndroid) {
+          pendingAndroidConnect = true;
+          window.AegisAndroid.requestVpnPermission();
+          return;
+        }
+        document.getElementById("errBox").textContent = d.error || "连接失败";
+        document.getElementById("errBox").style.display = "block";
+      }
+    }
+
+    async function disconnectVPN() {
+      await fetch("/api/toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Aegis-Token": TOKEN },
+        body: JSON.stringify({ enabled: false }),
+      });
+    }
+
+    renderModeButtons();
+    toggleProtocolFields();
+    renderSparkline();
+    loadProfiles();
+    const es = new EventSource("/api/events?token=" + encodeURIComponent(TOKEN));
+    es.onmessage = (ev) => renderStatus(JSON.parse(ev.data));
+    es.addEventListener("latency", (ev) => {
+      latencies = JSON.parse(ev.data) || {};
+      renderProfiles();
+    });
+    es.addEventListener("store", (ev) => {
+      const store = JSON.parse(ev.data) || {};
+      profiles = store.profiles || [];
+      subscriptions = store.subscriptions || [];
+      backupNodeIds = store.backup_node_ids || [];
+      if (selectedProfileId && !profiles.some((p) => p.id === selectedProfileId)) {
+        const nextMatch = store.last_active_node_id ? profiles.find((p) => p.id === store.last_active_node_id) : null;
+        if (nextMatch) applyProfile(nextMatch);
+      }
+      renderSubscriptions();
+      renderProfiles();
+    });
+  </script>
+</body>
+</html>
